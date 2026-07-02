@@ -1,0 +1,341 @@
+type Mutation{
+	
+	#CUSTOMER_MST
+	addCustomer(customerVO:CustomerVO):String
+	updateCustomer(customerVO:CustomerVO):String
+	deleteCustomer(customerId:Int):String
+	
+	#DEPARTMENT_MST
+	addDepartment(departmentVO:DepartmentVO):String
+	updateDepartment(departmentVO:DepartmentVO):String
+	deleteDepartment(departmentVO:DepartmentVO):String
+	
+	#EMPLOYEE_MST
+	addUser(userVO:UserVO):String
+	updateUser(userVO:UserVO):String
+	deleteUser(userId:String):String
+	
+	#VENDOR_MST
+	addVendor(vendorVO:VendorVO):String
+	updateVendor(vendorVO:VendorVO):String
+	deleteVendor(vendorId:Int):String
+	
+	#PRODUCT_MST
+	addProduct(productVO:ProductVO):String
+	updateProduct(productVO:ProductVO):String
+	deleteProduct(productId:Int):String
+	
+	#CATEGORY_MST
+	addCategory(categoryVO:CategoryVO):String
+	updateCategory(categoryVO:CategoryVO):String
+	deleteCategory(categoryId:Int):String
+	
+	#COLOR_MST
+	addColor(colorVO:ColorVO):String
+	updateColor(colorVO:ColorVO):String
+	deleteColor(colorId:Int):String
+	
+	#STOCK_MANAGEMENT
+	addStock(stockVO:StockVO):String
+	updateStock(stockVO:StockVO):String
+	deleteStock(stockId:Int):String
+	
+	#EMPLOYEE_DETAILS
+	addEmployeeDetail(employeeDetailVO:EmployeeDetailVO):String
+	updateEmployeeDetail(employeeDetailVO:EmployeeDetailVO):String
+	deleteEmployeeDetail(srNo:Int):String
+	
+	#SALES_INVOICE
+	addSales(salesVO:SalesVO):String
+	updateSales(salesVO:SalesVO):String
+	deleteSales(invoiceNo:String):String
+	
+	#PURCHASE_INVOICE
+	addPurchase(purchaseVO:PurchaseVO):String
+	updatePurchase(purchaseVO:PurchaseVO):String
+	deletePurchase(invoiceNo:String):String
+	
+	#EXPENSES
+	addExpenses(expensesVO:ExpensesVO):String
+	updateExpenses(expensesVO:ExpensesVO):String	
+	deleteExpenses(invoiceNo:String):String
+}
+
+type Query{
+	#CUSTOMER_MST
+	fetchAllCustomer:[viewCustomerVO]
+	fetchCustomerById(customerId:Int):viewCustomerVO
+	
+	#DEPARTMENT_MST
+	viewAllDepartment:[viewDepartmentVO]
+	
+	#EMPLOYEE_MST
+	fetchUserById(userId:String):viewUserVO
+	viewAllUser:[viewUserVO]
+	
+	#VENDOR_MST
+	fetchVendorById(vendorId:Int):viewVendorVO
+	fetchAllVendor:[viewVendorVO]
+	
+	#PRODUCT_MST
+	fetchProductById(productId:Int):viewProductVO
+	fetchAllProduct:[viewProductVO]
+	
+	#CATEGORY_MST
+	fetchCategoryById(categoryId:Int): viewCategoryVO
+	fetchAllCategory:[viewCategoryVO]
+	
+	#COLOR_MST
+	fetchColorById(colorId:Int):viewColorVO
+	fetchAllColor:[viewColorVO]
+	
+	#STOCK_MANAGEMENT
+	fetchStockById(stockId:Int):viewStockVO
+	fetchAllStock:[viewStockVO]
+	
+	#EMPLOYEE_DETAILS
+	fetchEmployeeDetailById(srNo:Int):viewEmployeeDetailVO
+	fetchAllEmployeeDetail:[viewEmployeeDetailVO]
+	
+	#SALES_INVOICE
+	fetchSalesById(invoiceNo:String):viewSalesVO
+	fetchAllSales:[viewSalesVO]
+	
+	#PURCHASE_INVOICE
+	fetchPurchaseById(invoiceNo:String):viewPurchaseVO
+	fetchAllPurchase:[viewPurchaseVO]
+	
+	#EXPENSES
+	fetchExpensesById(invoiceNo:String):viewExpensesVO
+	fetchAllExpenses:[viewExpensesVO]
+}
+
+#ForInput
+
+input CustomerVO{
+	customerId:Int
+	partyName:String
+	address:String
+	mobileNo:String
+	gstNo:String
+	nameOnPassbook:String
+	bankAcNo:String
+	ifscCode:String
+}
+
+input DepartmentVO{
+	departmentId:Int
+	departmentName:String
+}
+
+input UserVO{
+	srNo:Int
+	userId:String
+	password:String
+	status:String
+	departmentId:Int
+}
+
+input VendorVO{
+	vendorId:Int
+	partyName:String
+	address:String
+	mobileNo:String
+	gstNo:String
+	nameOnPassbook:String
+	bankAcNo:String
+	ifscCode:String
+}
+
+input ProductVO{
+	productId:Int
+	productName:String
+	salesPrice:Int
+	purchasePrice:Int
+	categoryId:Int
+	hsnCode:Int
+	image:String
+}
+
+input CategoryVO{
+	categoryId:Int
+	categoryName:String	
+}
+
+input ColorVO{
+	colorId:Int
+	colorName:String	
+}
+
+input StockVO{
+	srNo:Int
+	productId:Int
+	colorId:Int
+	quantity:Int
+}
+
+input EmployeeDetailVO{
+	srNo:Int
+	empFirstName:String
+	empLastName:String
+	birthDate:String
+	gender:String
+	phoneNo:String
+	joiningDate:String
+	salary:Int
+	userId:String
+}
+
+input SalesVO{
+	invoiceNo:String
+	customerId:Int
+	billDate:String
+	productList:String
+	gst:Int
+	freight:Int
+	discount:Int
+	netAmt:Int
+	totalAmt:Int
+	paymentSts:String
+}
+
+input PurchaseVO{
+	invoiceNo:String
+	vendorId:Int
+	billDate:String
+	productList:String
+	gst:Int
+	freight:Int
+	discount:Int
+	netAmt:Int
+	totalAmt:Int
+	paymentSts:String
+}
+
+input ExpensesVO{
+	invoiceNo:String
+	expenseName:String
+	billDate:String
+	productList:String
+	gst:Int
+	freight:Int
+	discount:Int
+	netAmt:Int
+	totalAmt:Int
+	paymentSts:String
+}
+
+#ForView
+type viewDepartmentVO{
+	departmentId:Int
+	departmentName:String
+}
+
+type viewCustomerVO{
+	customerId:Int
+	partyName:String
+	address:String
+	mobileNo:String
+	gstNo:String
+	nameOnPassbook:String
+	bankAcNo:String
+	ifscCode:String
+}
+
+type viewUserVO{
+	srNo:Int
+	userId:String
+	password:String
+	status:String
+	departmentId:Int
+}
+
+type viewVendorVO{
+	VendorId:Int
+	partyName:String
+	address:String
+	mobileNo:String
+	gstNo:String
+	nameOnPassbook:String
+	bankAcNo:String
+	ifscCode:String
+}
+
+type viewProductVO{
+	productId:Int
+	productName:String
+	salesPrice:Int
+	purchasePrice:Int
+	categoryId:Int
+	hsnCode:Int
+	image:String
+}
+
+type viewCategoryVO{
+	categoryId:Int
+	categoryName:String
+}
+
+type viewColorVO{
+	colorId:Int
+	colorName:String
+}
+
+type viewStockVO{
+	srNo:Int
+	productId:Int
+	colorId:Int
+	quantity:Int
+}
+
+type viewEmployeeDetailVO{
+	srNo:Int
+	empFirstName:String
+	empLastName:String
+	birthDate:String
+	gender:String
+	phoneNo:String
+	joiningDate:String
+	salary:Int
+	userId:String
+}
+
+type viewSalesVO{
+	invoiceNo:String
+	customerId:Int
+	billDate:String
+	productList:String
+	gst:Int
+	freight:Int
+	discount:Int
+	netAmt:Int
+	totalAmt:Int
+	paymentSts:String
+}
+
+
+type viewPurchaseVO{
+	invoiceNo:String
+	vendorId:Int
+	billDate:String
+	productList:String
+	gst:Int
+	freight:Int
+	discount:Int
+	netAmt:Int
+	totalAmt:Int
+	paymentSts:String
+}
+
+type viewExpensesVO{
+	invoiceNo:String
+	expenseName:String
+	billDate:String
+	productList:String
+	gst:Int
+	freight:Int
+	discount:Int
+	netAmt:Int
+	totalAmt:Int
+	paymentSts:String
+}
